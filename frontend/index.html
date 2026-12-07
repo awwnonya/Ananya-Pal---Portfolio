@@ -8,6 +8,9 @@
     <meta name="description"
         content="Portfolio of Ananya Pal — Design Engineer specializing in frontend development and product design. React.js, React Native, and AI-assisted product interfaces." />
     <meta name="theme-color" content="#F6F4EE" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
 
     <!-- Theme: defaults to LIGHT unless you explicitly toggled dark before (saved in localStorage) -->
     <script>
@@ -25,6 +28,14 @@
         rel="stylesheet" />
 
     <style>
+        @font-face {
+            font-family: "Adelia";
+            src: url("adelia.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
         /* ================= tokens ================= */
         :root {
             --bg: #F6F4EE;
@@ -239,14 +250,16 @@
         }
 
         .brand {
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            font-weight: 500;
-            letter-spacing: -.01em
+            font-family: "Adelia", var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1.2;
+            font-synthesis: none
         }
 
         .brand em {
-            font-style: italic;
+            font-style: normal;
             font-weight: 400;
             color: var(--accent)
         }
@@ -771,6 +784,7 @@
 
         /* desktop pointer hover */
         @media (hover: hover) and (pointer: fine) {
+
             .work-head:hover .w-title,
             .work-item:hover .w-title {
                 color: var(--accent);
@@ -1352,6 +1366,7 @@
         }
 
         @media (max-width:720px) {
+
             /* ensure safe symmetrical padding for mobile view so content never touches the edge */
             .container {
                 width: 100%;
@@ -1377,7 +1392,8 @@
 
             .form-input,
             .form-textarea {
-                font-size: 16px; /* Prevents iOS auto-zoom on mobile devices */
+                font-size: 16px;
+                /* Prevents iOS auto-zoom on mobile devices */
             }
 
             .form-actions {
@@ -1712,8 +1728,8 @@
                         then build them with React. Currently designing enterprise &amp; AI products at Alpha Torana.
                     </p>
                     <div class="hero-cta" data-reveal style="--d:.24s">
-                        <a class="btn solid" href="https://behance.net/artedeananya" target="_blank"
-                            rel="noopener">View My Work <span class="arr arr-up">↗</span></a>
+                        <a class="btn solid" href="https://behance.net/artedeananya" target="_blank" rel="noopener">View
+                            My Work <span class="arr arr-up">↗</span></a>
                         <!-- Keep your resume PDF in the same folder as this file (named resume.pdf), or update the href below -->
                         <a class="btn ghost" href="Ananya Pal_Resume.pdf" target="_blank" rel="noopener noreferrer">View
                             Resume <span class="arr">↗</span></a>
@@ -1841,14 +1857,15 @@
                                     <li>Designed an integrated HRMS &amp; Employee Hub — <span class="hl">40% lower
                                             admin effort</span>, <span class="hl">30% faster task completion</span>.
                                     </li>
-                                    <li>Designed <span class="hl">AT Copilot</span>, a RAG-powered enterprise AI
-                                        workspace targeting <span class="hl">60% faster retrieval</span> and 40% less
-                                        manual effort.</li>
-                                    <li>Designed an AI-powered QA Automation Platform for test generation, execution and
+                                    <li>Architected an <span class="hl">Enterprise RAG-Powered BA Automation
+                                            Suite</span> to automate end-to-end requirements engineering, impact
+                                        analysis, documentation and business validation, targeting <span class="hl">60%
+                                            lower manual effort and 40% faster BA cycles.</span></li>
+                                    <!-- <li>Designed an AI-powered QA Automation Platform for test generation, execution and
                                         defect tracking — <span class="hl">60% less manual testing</span>, 40% faster QA
-                                        cycles.</li>
-                                    <li>Partner with engineers to sharpen user journeys and usability across internal
-                                        platforms.</li>
+                                        cycles.</li> -->
+                                    <li>Collaborated with engineers to optimize user journeys, simplify workflows, and
+                                        enhance usability across internal platforms.</li>
                                 </ul>
                                 <div class="tags">
                                     <span class="tag">Product Design</span><span class="tag">Design Systems</span>
@@ -1859,13 +1876,13 @@
                     </div>
                 </div>
 
-                <div class="work-item" data-reveal style="--d:.06s">
+                <!--<div class="work-item" data-reveal style="--d:.06s">
                     <button class="work-head" aria-expanded="false" aria-controls="wb2">
                         <span class="w-num mono">02</span>
                         <span class="w-main">
                             <span class="w-title">Freelance Designer</span>
                             <span class="w-co">Alpha Torana · Atlas Chiropractic &amp; Wellness · Chiropractically
-                                Speaking</span>
+                                Speaking</span> 
                         </span>
                         <span class="w-meta mono">Oct — Dec 2024</span>
                         <span class="plus" aria-hidden="true"></span>
@@ -1887,7 +1904,472 @@
                             </div>
                         </div>
                     </div>
+                </div>-->
+
+                <!-- <div class="work-item" data-reveal style="--d:.06s">
+                    <button class="work-head" aria-expanded="false" aria-controls="wb2">
+                        <span class="w-num mono">02</span>
+                        <span class="w-main">
+                            <span class="w-title">Freelance Designer</span>
+                        </span>
+                        <span class="w-meta mono">Oct — Dec 2024</span>
+                        <span class="plus" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="work-body" id="wb2">
+                        <div class="wb-clip">
+                            <div class="wb-inner">
+                                <ul class="freelance-projects">
+                                    <li>
+                                        <div class="project-head">
+                                            <strong>Alpha Torana</strong>
+                                            <span class="project-date mono">Dec 2024</span> 
+                                        </div>
+                                        <div class="project-desc">
+                                            Designed the logo, brand identity and digital
+                                            communication materials.
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <div class="project-head">
+                                            <strong>Atlas Chiropractic &amp; Wellness</strong>
+                                            <span class="project-date mono">Nov – Dec 2024</span> 
+                                        </div>
+                                        <div class="project-desc">
+                                            Grew Instagram followers by
+                                            <strong class="hl">275%</strong>
+                                            (2,000 to 7,500) in 2.5 months through
+                                            visual content strategy.
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <div class="project-head">
+                                            <strong>Chiropractically Speaking</strong>
+                                             <span class="project-date mono">Oct – Nov 2024</span> 
+                                        </div>
+                                        <div class="project-desc">
+                                            Developed branding, thumbnails, creatives,
+                                            and launch campaign assets for
+                                            <strong>India’s first chiropractic podcast.</strong>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="tags">
+                                    <span class="tag">Branding</span>
+                                    <span class="tag">Social Media</span>
+                                    <span class="tag">Content Strategy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+
+
+                <style>
+                    /* ==============================       FREELANCE PROJECTS    ============================== */
+
+                    #wb2 .freelance-project {
+                        padding: 14px 0;
+                    }
+
+                    #wb2 .freelance-project:first-child {
+                        padding-top: 0;
+                    }
+
+                    #wb2 .project-title {
+                        font-size: 1rem;
+                        font-weight: 600;
+                        margin: 0 0 10px;
+                        color: inherit;
+                    }
+
+                    #wb2 .project-intro {
+                        margin: 0 0 12px;
+                        line-height: 1.6;
+                        font-size: 0.95rem;
+                    }
+
+                    #wb2 .freelance-project ul {
+                        margin-top: 8px;
+                    }
+
+                    #wb2 .freelance-project li {
+                        margin-bottom: 8px;
+                        line-height: 1.6;
+                    }
+
+
+                    /* ==============================       INSTAGRAM GROWTH CARD    ============================== */
+
+                    #wb2 .growth-card {
+                        --growth-accent: #E4A449;
+                        --growth-light: #F4D9B3;
+
+                        padding: 14px 16px;
+                        margin: 12px 0 16px;
+                        border: 1px solid rgba(128, 128, 128, .15);
+                        border-radius: 10px;
+                        background: rgba(128, 128, 128, .04);
+                    }
+
+                    #wb2 .growth-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 12px;
+                        margin-bottom: 14px;
+                    }
+
+                    #wb2 .growth-label {
+                        font-size: .85rem;
+                        font-weight: 500;
+                        line-height: 1.4;
+                    }
+
+                    #wb2 .growth-duration {
+                        display: block;
+                        font-size: .75rem;
+                        opacity: .65;
+                        margin-top: 3px;
+                    }
+
+                    #wb2 .growth-value {
+                        font-size: clamp(1.8rem, 4vw, 2.4rem);
+                        font-weight: 700;
+                        letter-spacing: -.05em;
+                        color: var(--growth-accent);
+                        line-height: 1.1;
+                        white-space: nowrap;
+                    }
+
+
+                    /* ==============================       SINGLE-LINE GROWTH CHART    ============================== */
+
+                    #wb2 .growth-counts {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        font-size: .8rem;
+                        font-weight: 600;
+                        margin-bottom: 6px;
+                    }
+
+                    #wb2 .growth-track {
+                        display: flex;
+                        width: 100%;
+                        height: 5px;
+                        border-radius: 10px;
+                        overflow: hidden;
+                        background: rgba(128, 128, 128, .1);
+                    }
+
+                    #wb2 .growth-initial {
+                        flex: 0 0 26.6667%;
+                        height: 100%;
+                        background: var(--growth-light);
+                    }
+
+                    #wb2 .growth-gained {
+                        flex: 0 0 73.3333%;
+                        height: 100%;
+                        background: var(--growth-accent);
+                        transform: scaleX(1);
+                        transform-origin: left;
+                        transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+                    }
+
+
+                    /* Animate when accordion opens */
+
+                    .work-head[aria-expanded="false"]+#wb2 .growth-gained {
+                        transform: scaleX(0);
+                        transition: none;
+                    }
+
+
+                    /* ==============================       CHART LEGEND    ============================== */
+
+                    #wb2 .growth-legend {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        gap: 8px;
+                        margin-top: 8px;
+                        font-size: .7rem;
+                        opacity: .8;
+                    }
+
+                    #wb2 .legend-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+                    }
+
+                    #wb2 .legend-dot {
+                        display: inline-block;
+                        width: 7px;
+                        height: 7px;
+                        border-radius: 2px;
+                        flex-shrink: 0;
+                    }
+
+                    #wb2 .legend-initial {
+                        background: var(--growth-light);
+                    }
+
+                    #wb2 .legend-gained {
+                        background: var(--growth-accent);
+                    }
+
+
+                    /* ==============================       MOBILE RESPONSIVENESS    ============================== */
+
+                    @media (max-width: 600px) {
+
+                        #wb2 .growth-card {
+                            padding: 12px;
+                        }
+
+                        #wb2 .growth-header {
+                            gap: 8px;
+                            margin-bottom: 12px;
+                        }
+
+                        #wb2 .growth-label {
+                            font-size: .8rem;
+                        }
+
+                        #wb2 .growth-value {
+                            font-size: 1.8rem;
+                        }
+
+                        #wb2 .growth-legend {
+                            font-size: .65rem;
+                        }
+
+                        #wb2 .freelance-project {
+                            padding: 12px 0;
+                        }
+
+                        #wb2 .project-title {
+                            font-size: 1.1rem;
+                        }
+                    }
+
+
+                    /* Reduced motion accessibility */
+
+                    @media (prefers-reduced-motion: reduce) {
+                        #wb2 .growth-gained {
+                            transition: none;
+                        }
+                    }
+                </style>
+
+
+                <div class="work-item" data-reveal style="--d:.06s">
+
+                    <!-- Main Heading -->
+                    <button class="work-head" aria-expanded="false" aria-controls="wb2">
+                        <span class="w-num mono">02</span>
+                        <span class="w-main">
+                            <span class="w-title">Freelance Designer</span>
+                        </span>
+                        <span class="w-meta mono"> Oct — Dec 2024 </span>
+                        <span class="plus" aria-hidden="true"></span>
+                    </button>
+
+
+                    <div class="work-body" id="wb2">
+                        <div class="wb-clip">
+                            <div class="wb-inner">
+
+
+                                <!-- ==========================                     ALPHA TORANA                =========================== -->
+
+                                <div class="freelance-project">
+
+                                    <h4 class="project-title mono">• Alpha Torana</h4>
+                                    <ul>
+                                        <li>
+                                            Designed the logo, brand identity
+                                            and digital communication materials.
+                                        </li>
+                                    </ul>
+
+                                </div>
+
+                                <!-- ==========================                     ATLAS CHIROPRACTIC & WELLNESS                =========================== -->
+                                <div class="freelance-project">
+                                    <h4 class="project-title mono">• Atlas Chiropractic &amp; Wellness</h4>
+
+
+                                    <!-- Instagram Growth Chart -->
+
+                                    <div class="growth-card">
+
+                                        <div class="growth-header">
+
+                                            <div>
+                                                <div class="growth-label">
+                                                    Instagram follower growth
+                                                </div>
+
+                                                <span class="growth-duration">
+                                                    In 2.5 months
+                                                </span>
+                                            </div>
+
+                                            <div class="growth-value">
+                                                +275%
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- Follower Counts -->
+
+                                        <div class="growth-counts">
+                                            <span>2K</span>
+                                            <span>7.5K</span>
+                                        </div>
+
+
+                                        <!-- Single-Line Growth Bar -->
+
+                                        <div class="growth-track" role="img" aria-label="Instagram followers
+                             increased from 2000 to 7500,
+                             a 275% increase in 2.5 months">
+
+                                            <div class="growth-initial"></div>
+                                            <div class="growth-gained"></div>
+
+                                        </div>
+
+
+                                        <!-- Chart Legend -->
+
+                                        <div class="growth-legend">
+
+                                            <span class="legend-item">
+
+                                                <span class="legend-dot
+                                             legend-initial">
+                                                </span>
+
+                                                Initial followers
+
+                                            </span>
+
+                                            <span class="legend-item">
+
+                                                <span class="legend-dot
+                                             legend-gained">
+                                                </span>
+
+                                                Followers gained
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Project Description -->
+
+                                    <ul>
+                                        <li>
+                                            Drove Instagram follower growth
+                                            through a new visual content strategy.
+                                        </li>
+
+                                        <li>
+                                            Designed digital assets including
+                                            reel covers, YouTube banners,
+                                            static posts and carousels to
+                                            drive engagement.
+                                        </li>
+
+                                        <li>
+                                            Created print collateral including
+                                            brochures, flyers, standees and
+                                            hoardings for a cohesive brand
+                                            identity.
+                                        </li>
+                                    </ul>
+
+                                </div>
+
+
+                                <!-- ==========================                      CHIROPRACTICALLY SPEAKING                =========================== -->
+
+                                <div class="freelance-project">
+
+                                    <h4 class="project-title mono">• Chiropractically Speaking</h4>
+
+                                    <p class="project-intro" font-size="14">
+
+                                        <!-- <span class="hl">
+                                            India's first chiropractic podcast
+                                        </span> -->
+
+                                        <b>India's first chiropractic podcast</b> by Dr. Prathap Addageethala, VP of the Indian Association of Chiropractic Doctors.
+
+                                    </p>
+
+                                    <ul>
+                                        <li>
+                                            Collaborated directly with the
+                                            doctor to develop the complete
+                                            visual and brand identity.
+                                        </li>
+
+                                        <li>
+                                            Designed YouTube and Instagram
+                                            thumbnails and social media
+                                            promotional creatives.
+                                        </li>
+
+                                        <li>
+                                            Developed a launch campaign
+                                            strategy, creating pre-launch
+                                            and post-launch promotional
+                                            assets to maximize audience reach.
+                                        </li>
+                                    </ul>
+
+                                </div>
+
+
+                                <!-- ==========================                     SKILL TAGS                =========================== -->
+
+                                <div class="tags">
+
+                                    <span class="tag">Branding</span>
+
+                                    <span class="tag">Social Media</span>
+
+                                    <span class="tag">Content Strategy</span>
+
+                                    <span class="tag">Print Design</span>
+
+                                    <span class="tag">Campaign Design</span>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
+
 
                 <div class="work-item" data-reveal style="--d:.12s">
                     <button class="work-head" aria-expanded="false" aria-controls="wb3">
@@ -2002,8 +2484,7 @@
                     <span class="r-year">2024</span>
                     <div>
                         <h3 class="r-title">UX India — Visual Designer</h3>
-                        <p class="r-desc">On the organizing team of the 20th edition of UX India, the country's flagship
-                            experience-design conference.</p>
+                        <p class="r-desc">On the organizing team of the 20th edition of UX India, world’s largest experience-design conference.</p>
                     </div>
                 </div>
 
@@ -2011,8 +2492,8 @@
                     <span class="r-year">2023</span>
                     <div>
                         <h3 class="r-title">Sharadanjali Magazine — Team Lead</h3>
-                        <p class="r-desc">Led a 20+ member team to deliver UEM Kolkata's inaugural magazine — shipped in
-                            7 days.</p>
+                        <p class="r-desc">Led a 20+ member team to deliver UEM Kolkata's inaugural magazine — completed in
+                            7 days. Member of the editorial team, collaborated with professors and peers to curate content. </p>
                     </div>
                 </div>
             </div>
@@ -2073,22 +2554,26 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="cf-name" class="form-label mono">Name</label>
-                            <input type="text" id="cf-name" name="name" class="form-input" placeholder="Your name" required autocomplete="name" />
+                            <input type="text" id="cf-name" name="name" class="form-input" placeholder="Your name"
+                                required autocomplete="name" />
                         </div>
                         <div class="form-group">
                             <label for="cf-mail" class="form-label mono">Mail ID</label>
-                            <input type="email" id="cf-mail" name="email" class="form-input" placeholder="you@domain.com" required autocomplete="email" />
+                            <input type="email" id="cf-mail" name="email" class="form-input"
+                                placeholder="you@domain.com" required autocomplete="email" />
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="cf-subject" class="form-label mono">Subject</label>
-                        <input type="text" id="cf-subject" name="subject" class="form-input" placeholder="Project / Say Hello" required />
+                        <input type="text" id="cf-subject" name="subject" class="form-input"
+                            placeholder="Project / Say Hello" required />
                     </div>
 
                     <div class="form-group">
                         <label for="cf-msg" class="form-label mono">Message</label>
-                        <textarea id="cf-msg" name="message" class="form-input form-textarea" rows="3" placeholder="Tell me about what you have in mind..." required></textarea>
+                        <textarea id="cf-msg" name="message" class="form-input form-textarea" rows="3"
+                            placeholder="Tell me about what you have in mind..." required></textarea>
                     </div>
 
                     <div class="form-group">
@@ -2097,11 +2582,13 @@
                             <span class="form-label-opt mono">Optional · Max 10MB</span>
                         </div>
                         <div class="file-zone" id="file-zone">
-                            <input type="file" id="cf-file" name="attachment" class="file-input-hidden" accept=".pdf,.doc,.docx,.txt,.rtf,.png,.jpg,.jpeg,.gif,.webp,.zip,.rar" />
+                            <input type="file" id="cf-file" name="attachment" class="file-input-hidden"
+                                accept=".pdf,.doc,.docx,.txt,.rtf,.png,.jpg,.jpeg,.gif,.webp,.zip,.rar" />
                             <label for="cf-file" class="file-trigger" id="file-trigger">
                                 <div class="file-trigger-content">
                                     <span class="file-trigger-icon">📎</span>
-                                    <span class="file-trigger-text" id="file-trigger-text">Attach file (PDF, image, doc, zip)</span>
+                                    <span class="file-trigger-text" id="file-trigger-text">Attach file (PDF, image, doc,
+                                        zip)</span>
                                 </div>
                                 <span class="file-browse-badge mono">Browse</span>
                             </label>
@@ -2111,7 +2598,8 @@
                                     <span class="file-name" id="file-name">filename.pdf</span>
                                     <span class="file-size mono" id="file-size">1.2 MB</span>
                                 </div>
-                                <button type="button" class="file-remove-btn" id="file-remove-btn" title="Remove attachment">✕</button>
+                                <button type="button" class="file-remove-btn" id="file-remove-btn"
+                                    title="Remove attachment">✕</button>
                             </div>
                         </div>
                     </div>
@@ -2293,7 +2781,7 @@
         }
 
         /* enable :active hover/tap styles on touch devices (iOS Safari) */
-        document.addEventListener("touchstart", () => {}, { passive: true });
+        document.addEventListener("touchstart", () => { }, { passive: true });
 
         /* contact form & attachment handler -> POST /api/contact */
         const contactForm = $("#contact-form");

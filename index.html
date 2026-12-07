@@ -8,6 +8,9 @@
     <meta name="description"
         content="Portfolio of Ananya Pal — Design Engineer specializing in frontend development and product design. React.js, React Native, and AI-assisted product interfaces." />
     <meta name="theme-color" content="#F6F4EE" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
 
     <!-- Theme: defaults to LIGHT unless you explicitly toggled dark before (saved in localStorage) -->
     <script>
@@ -25,6 +28,14 @@
         rel="stylesheet" />
 
     <style>
+        @font-face {
+            font-family: "Adelia";
+            src: url("adelia.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
         /* ================= tokens ================= */
         :root {
             --bg: #F6F4EE;
@@ -239,14 +250,16 @@
         }
 
         .brand {
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            font-weight: 500;
-            letter-spacing: -.01em
+            font-family: "Adelia", var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1.2;
+            font-synthesis: none
         }
 
         .brand em {
-            font-style: italic;
+            font-style: normal;
             font-weight: 400;
             color: var(--accent)
         }
