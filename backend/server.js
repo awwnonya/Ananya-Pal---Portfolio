@@ -4,6 +4,13 @@ const multer = require('multer');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const {
+    IMMUTABLE_ASSET_HEADERS,
+    applyNoCacheHeaders,
+    buildAssetManifest,
+    getFileHash,
+    stampAssetVersions
+} = require('./lib/cache-policy');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const app = express();
@@ -103,7 +110,59 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
-app.use(express.static(FRONTEND_DIR));
+
+// Cache Policy Middleware:
+// - HTML, manifest, API routes, and unversioned/stale assets: never cache (revalidates immediately)
+// - Assets requested with matching ?v=<contentHash>: safe immutable caching until content changes
+const RESOLVED_FRONTEND_DIR = path.resolve(FRONTEND_DIR);
+app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+        applyNoCacheHeaders(res);
+        return next();
+    }
+
+    let reqPath = '/';
+    try {
+        reqPath = decodeURIComponent(req.path || '/');
+    } catch {
+        applyNoCacheHeaders(res);
+        return next();
+    }
+
+    const cleanRel = reqPath.replace(/^\/+/, '');
+    if (
+        !cleanRel ||
+        cleanRel.endsWith('.html') ||
+        cleanRel === 'asset-manifest.json' ||
+        cleanRel.startsWith('api/')
+    ) {
+        applyNoCacheHeaders(res);
+        return next();
+    }
+
+    const targetFile = path.resolve(RESOLVED_FRONTEND_DIR, cleanRel);
+    if (
+        targetFile.startsWith(RESOLVED_FRONTEND_DIR + path.sep) &&
+        fs.existsSync(targetFile) &&
+        fs.statSync(targetFile).isFile()
+    ) {
+        const currentHash = getFileHash(targetFile);
+        if (req.query && req.query.v === currentHash) {
+            res.setHeader('Cache-Control', IMMUTABLE_ASSET_HEADERS['Cache-Control']);
+            return next();
+        }
+    }
+
+    applyNoCacheHeaders(res);
+    return next();
+});
+
+app.use(express.static(FRONTEND_DIR, {
+    index: false,
+    cacheControl: false,
+    etag: true,
+    lastModified: true
+}));
 
 // Persistent Nodemailer Transporter with Connection Pooling
 const emailUser = process.env.EMAIL_USER;
@@ -146,11 +205,25 @@ function escapeHtml(str) {
         .replace(/'/g, '&#039;');
 }
 
-// Root route: API Information or Frontend preview
-app.get('/', (req, res) => {
+// Live asset manifest endpoint (never cached)
+app.get('/asset-manifest.json', (req, res) => {
+    applyNoCacheHeaders(res);
     const indexPath = path.join(FRONTEND_DIR, 'index.html');
-    if (req.accepts('html') && fs.existsSync(indexPath)) {
-        return res.sendFile(indexPath);
+    if (!fs.existsSync(indexPath)) {
+        return res.status(404).json({ error: 'Frontend index.html not found' });
+    }
+    const html = fs.readFileSync(indexPath, 'utf8');
+    return res.json(buildAssetManifest(html, FRONTEND_DIR));
+});
+
+// Root route: API Information or Frontend preview with live cache-busted asset hashes
+app.get(['/', '/index.html'], (req, res) => {
+    applyNoCacheHeaders(res);
+    const indexPath = path.join(FRONTEND_DIR, 'index.html');
+    if ((req.path === '/index.html' || req.accepts('html')) && fs.existsSync(indexPath)) {
+        const rawHtml = fs.readFileSync(indexPath, 'utf8');
+        const { html } = stampAssetVersions(rawHtml, FRONTEND_DIR);
+        return res.type('html').send(html);
     }
     res.json({
         status: 'online',

@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <title>Ananya Pal — Design Engineer · Frontend & Product</title>
     <meta name="description"
         content="Portfolio of Ananya Pal — Design Engineer specializing in frontend development and product design. React.js, React Native, and AI-assisted product interfaces." />
     <meta name="theme-color" content="#F6F4EE" />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="icon" type="image/png" href="favicon.png?v=1c269fdd" />
+    <link rel="shortcut icon" type="image/png" href="favicon.png?v=1c269fdd" />
+    <link rel="apple-touch-icon" href="favicon.png?v=1c269fdd" />
 
     <!-- Theme: defaults to LIGHT unless you explicitly toggled dark before (saved in localStorage) -->
     <script>
@@ -30,7 +33,7 @@
     <style>
         @font-face {
             font-family: "Adelia";
-            src: url("adelia.ttf") format("truetype");
+            src: url("adelia.ttf?v=eeb821c9") format("truetype");
             font-weight: 400;
             font-style: normal;
             font-display: swap;
@@ -1731,7 +1734,7 @@
                         <a class="btn solid" href="https://behance.net/artedeananya" target="_blank" rel="noopener">View
                             My Work <span class="arr arr-up">↗</span></a>
                         <!-- Keep your resume PDF in the same folder as this file (named resume.pdf), or update the href below -->
-                        <a class="btn ghost" href="Ananya Pal_Resume.pdf" target="_blank" rel="noopener noreferrer">View
+                        <a class="btn ghost" href="Ananya Pal_Resume.pdf?v=ce3ff254" target="_blank" rel="noopener noreferrer">View
                             Resume <span class="arr">↗</span></a>
                     </div>
                 </div>
@@ -1743,7 +1746,7 @@
                         <div class="portrait-under-border" aria-hidden="true"></div>
                         <!-- The main leaf-shaped photo frame -->
                         <div class="portrait-leaf-frame">
-                            <img src="me-cutout.png" alt="Portrait of Ananya Pal" class="portrait-leaf-img">
+                            <img src="me-cutout.png?v=d5197e88" alt="Portrait of Ananya Pal" class="portrait-leaf-img">
                         </div>
                         <!-- Accent baseline right below the bottom border -->
                         <div class="portrait-baseline-border" aria-hidden="true"></div>
@@ -2945,6 +2948,74 @@
                 }
             });
         }
+
+        /* cache policy: revalidate assets against latest deployed manifest */
+        function revalidateAssets() {
+            if (location.protocol !== "http:" && location.protocol !== "https:") return;
+            fetch("asset-manifest.json?_=" + Date.now(), { cache: "no-store" })
+                .then(r => (r.ok ? r.json() : null))
+                .then(manifest => {
+                    if (!manifest || !manifest.assets) return;
+                    const getKey = url => {
+                        const rawPath = (url || "").split("#")[0].split("?")[0].replace(/^\.\//, "").replace(/^\/+/, "");
+                        try { return decodeURIComponent(rawPath); } catch { return rawPath; }
+                    };
+                    const getVer = url => {
+                        const m = (url || "").match(/[?&]v=([^&#]+)/);
+                        return m ? m[1] : "";
+                    };
+                    const withVer = (url, hash) => {
+                        const idx = url.indexOf("#");
+                        const frag = idx >= 0 ? url.slice(idx) : "";
+                        const base = (idx >= 0 ? url.slice(0, idx) : url).split("?")[0];
+                        return `${base}?v=${hash}${frag}`;
+                    };
+
+                    let iconUpdated = false;
+                    $$("img[src], a[href], link[href]").forEach(el => {
+                        const attr = el.hasAttribute("src") ? "src" : "href";
+                        const raw = el.getAttribute(attr);
+                        if (!raw || /^(https?:|\/\/|data:|#|mailto:|tel:|javascript:)/i.test(raw)) return;
+                        const key = getKey(raw);
+                        const latest = manifest.assets[key];
+                        if (latest && getVer(raw) !== latest) {
+                            el.setAttribute(attr, withVer(raw, latest));
+                            if (el.tagName === "LINK" && /icon/i.test(el.getAttribute("rel") || "")) {
+                                iconUpdated = true;
+                            }
+                        }
+                    });
+
+                    if (iconUpdated) {
+                        $$('link[rel*="icon"]').forEach(link => {
+                            const href = link.getAttribute("href");
+                            if (href) {
+                                link.setAttribute("href", "");
+                                link.setAttribute("href", href);
+                            }
+                        });
+                    }
+
+                    const fontHash = manifest.assets["adelia.ttf"];
+                    const styleTag = $("style");
+                    if (fontHash && styleTag && "FontFace" in window) {
+                        const cssMatch = styleTag.textContent.match(/adelia\.ttf(?:\?v=([^"')]+))?/i);
+                        const loadedVer = cssMatch && cssMatch[1] ? cssMatch[1] : "";
+                        if (loadedVer !== fontHash) {
+                            const face = new FontFace("Adelia", `url("adelia.ttf?v=${fontHash}")`, {
+                                weight: "400",
+                                style: "normal"
+                            });
+                            face.load().then(loaded => document.fonts.add(loaded)).catch(() => { });
+                        }
+                    }
+                })
+                .catch(() => { });
+        }
+        revalidateAssets();
+        addEventListener("pageshow", e => {
+            if (e.persisted) revalidateAssets();
+        });
 
         /* cursor follower (fine pointers only) */
         const cur = $(".cursor");

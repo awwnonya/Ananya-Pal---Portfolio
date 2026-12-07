@@ -1,6 +1,7 @@
 const nodemailer = require('nodemailer');
 const multer = require('multer');
 const path = require('path');
+const { applyNoCacheHeaders } = require('../lib/cache-policy');
 
 // Attempt to load .env from backend folder or root
 try {
@@ -161,6 +162,8 @@ async function handler(req, res) {
     if (req.method === 'OPTIONS') {
         return res.status(200).end();
     }
+
+    applyNoCacheHeaders(res);
 
     // Health / service status endpoint for GET requests
     if (req.method === 'GET') {

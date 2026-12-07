@@ -2,5 +2,8 @@ frontend/
 index.html
 *.pdf
 *.png
+*.ttf
+asset-manifest.json
+scripts/
 .git/
 .env

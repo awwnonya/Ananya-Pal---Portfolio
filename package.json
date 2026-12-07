@@ -4,6 +4,8 @@
   "description": "Portfolio Contact Backend API",
   "main": "backend/server.js",
   "scripts": {
+    "build": "node scripts/sync-cache-policy.js",
+    "cache:sync": "node scripts/sync-cache-policy.js",
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js"
   },
